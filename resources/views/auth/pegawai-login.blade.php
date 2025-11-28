@@ -7,86 +7,78 @@
 
   <style>
     body {
-      margin: 0;
-      padding: 0;
-      background: #f3f4f6;
       font-family: "Poppins", sans-serif;
+      background-color: #f3f4f6;
       display: flex;
       justify-content: center;
       align-items: center;
       height: 100vh;
+      margin: 0;
     }
-
-    .login-container {
-      background: white;
-      width: 370px;
-      padding: 35px;
+    .container {
+      background: #fff;
+      padding: 40px 50px;
       border-radius: 12px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
       text-align: center;
+      width: 350px;
     }
-
-    .login-logo img {
-      width: 120px;
-      margin-bottom: 10px;
+    .logo {
+      width: 100px;
+      margin-bottom: 20px;
     }
-
-    h3 {
-      margin-bottom: 25px;
+    h1 {
       font-size: 18px;
-      color: #1f2d3d;
-      font-weight: 600;
+      color: #1e40af;
+      margin-bottom: 25px;
     }
-
-    .form-control {
+    input {
       width: 100%;
-      padding: 12px;
-      margin-bottom: 15px;
-      border: 1px solid #d1d5db;
+      padding: 10px 15px;
+      border: 1px solid #cbd5e1;
       border-radius: 6px;
       font-size: 14px;
+      margin-bottom: 15px;
     }
-
-    .btn-login {
+    button {
       width: 100%;
-      padding: 12px;
       background: #2563eb;
       color: white;
       border: none;
+      padding: 10px;
       border-radius: 6px;
-      font-size: 15px;
       cursor: pointer;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #1e3a8a;
+    }
+    .error {
+      color: red;
+      margin-top: 10px;
+      font-size: 13px;
     }
   </style>
 </head>
 
 <body>
-
-  <div class="login-container">
-    
-    <div class="login-logo">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Logo_BKN_%282022%29.svg/2560px-Logo_BKN_%282022%29.svg.png" alt="Logo">
-    </div>
-
-    <h3>Login ASN Berdasarkan NIP</h3>
-
-    @if(session('error'))
-      <p style="color:red;">{{ session('error') }}</p>
-    @endif
-
-    <form action="{{ route('pegawai.login.process') }}" method="POST">
-    @csrf
-    <input type="text" name="nip" class="form-control" placeholder="Masukkan NIP" value="{{ old('nip') }}">
-    @error('nip') <p style="color:red">{{ $message }}</p> @enderror
-
-    <input type="password" name="password" class="form-control" placeholder="Masukkan Password">
-    @error('password') <p style="color:red">{{ $message }}</p> @enderror
-
-    <button class="btn-login" type="submit">Login</button>
-</form>
-
-
+  <div class="container">
+    <img src="{{ asset('logo.png') }}" alt="Logo MyASN" class="logo">
+    <h1>Login ASN Berdasarkan NIP</h1>
+    <form id="loginForm" action="{{ route('pegawai.login.process') }}" method="POST">
+      @csrf
+      <input type="text" id="nip" name="nip" placeholder="Masukkan NIP" value="{{ old('nip') }}" required="">
+      <input type="password" id="password" name="password" placeholder="Masukkan Password" required="">
+      <button style="width: 100%;" type="submit">Login</button>
+      <div class="error" id="errorMsg">
+        @if(session('error'))
+          {{ session('error') }}
+        @endif
+        @error('nip') {{ $message }} @enderror
+        @error('password') {{ $message }} @enderror
+      </div>
+    </form>
   </div>
-
 </body>
 </html>

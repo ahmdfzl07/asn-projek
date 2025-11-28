@@ -15,7 +15,7 @@
         @csrf
 
         <!-- Pilih Pegawai -->
-        {{-- <div class="form-group">
+        <div class="form-group">
             <label>Pilih Pegawai</label>
             <select name="pegawai_id" required>
                 <option value="">-- Pilih Pegawai --</option>
@@ -24,25 +24,6 @@
                 @endforeach
             </select>
             @error('pegawai_id') <p style="color:red;">{{ $message }}</p> @enderror
-        </div> --}}
-
-        <!-- Pilih Role -->
-        <div class="form-group">
-            <label>Pilih Role</label>
-            <select name="role_id" required>
-                <option value="">-- Pilih Role --</option>
-                @foreach($roles as $role)
-                    <option value="{{ $role->id }}">{{ $role->name }}</option>
-                @endforeach
-            </select>
-            @error('role_id') <p style="color:red;">{{ $message }}</p> @enderror
-        </div>
-
-        <!-- Username -->
-        <div class="form-group">
-            <label>Username</label>
-            <input type="text" name="username" required>
-            @error('username') <p style="color:red;">{{ $message }}</p> @enderror
         </div>
 
         <!-- Password -->
@@ -52,7 +33,13 @@
             @error('password') <p style="color:red;">{{ $message }}</p> @enderror
         </div>
 
-        <button type="submit" class="btn-submit">Daftar Akun</button>
+        <!-- Konfirmasi Password -->
+        <div class="form-group">
+            <label>Konfirmasi Password</label>
+            <input type="password" name="password_confirmation" required>
+        </div>
+
+        <button type="submit" class="btn-submit">Buat Password</button>
     </form>
 </div>
 @endsection

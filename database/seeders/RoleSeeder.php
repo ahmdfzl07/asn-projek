@@ -9,9 +9,7 @@ class RoleSeeder extends Seeder
 {
     public function run(): void
     {
-        Role::insert([
-            ['name' => 'admin', 'description' => 'Administrator sistem'],
-            ['name' => 'pegawai', 'description' => 'Pegawai ASN'],
-        ]);
+        Role::firstOrCreate(['name' => 'admin'], ['description' => 'Administrator sistem']);
+        Role::firstOrCreate(['name' => 'pegawai'], ['description' => 'Pegawai ASN']);
     }
 }

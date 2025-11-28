@@ -5,10 +5,11 @@ use App\Http\Controllers\AdminLoginController;
 use App\Http\Controllers\PegawaiLoginController;
 use App\Http\Controllers\PegawaiController;
 use App\Http\Controllers\PegawaiAkunController;
+use App\Http\Controllers\UserController;
 
 // Redirect default
 Route::get('/', function () {
-    return redirect()->route('admin.login');
+    return view('pegawai.landing');
 });
 
 // ================= Admin Login =================
@@ -18,12 +19,9 @@ Route::post('/admin/logout', [AdminLoginController::class,'logout'])->name('admi
 
 Route::middleware('auth')->group(function(){
     Route::get('/dashboard', function(){ return view('dashboard'); })->name('dashboard');
+    Route::resource('admin/users', UserController::class, ['as' => 'admin']);
 });
 
-Route::middleware('auth')->group(function(){
-    Route::get('/pegawai/akun/create', [PegawaiController::class, 'createAkun'])->name('pegawai.akun.create');
-    Route::post('/pegawai/akun/store', [PegawaiController::class, 'storeAkun'])->name('pegawai.akun.store');
-});
 
 // ================= Pegawai Login =================
 Route::get('/pegawai/login', [PegawaiLoginController::class,'showLoginForm'])->name('pegawai.login');
@@ -47,4 +45,8 @@ Route::middleware('auth')->group(function() {
     Route::get('/pegawai/akun', [PegawaiAkunController::class,'index'])->name('pegawai.akun.index');
     Route::get('/pegawai/akun/create', [PegawaiAkunController::class,'create'])->name('pegawai.akun.create');
     Route::post('/pegawai/akun', [PegawaiAkunController::class,'store'])->name('pegawai.akun.store');
+    Route::get('/pegawai/akun/{id}', [PegawaiAkunController::class,'show'])->name('pegawai.akun.show');
+    Route::get('/pegawai/akun/{id}/edit', [PegawaiAkunController::class,'edit'])->name('pegawai.akun.edit');
+    Route::put('/pegawai/akun/{id}', [PegawaiAkunController::class,'update'])->name('pegawai.akun.update');
+    Route::delete('/pegawai/akun/{id}', [PegawaiAkunController::class,'destroy'])->name('pegawai.akun.destroy');
 });

@@ -18,19 +18,31 @@
             <tr>
                 <th>ID</th>
                 <th>Nama Pegawai</th>
-                <th>Username</th>
                 <th>NIP</th>
-                <th>Role</th>
+                <th>Status Akun</th>
+                <th>Aksi</th>
             </tr>
         </thead>
         <tbody>
-            @foreach($users as $user)
+            @foreach($pegawai as $p)
             <tr>
-                <td>{{ $user->id }}</td>
-                <td>{{ $user->name }}</td>
-                <td>{{ $user->username }}</td>
-                <td>{{ $user->nip }}</td>
-                <td>{{ $user->role->name ?? '-' }}</td>
+                <td>{{ $p->id }}</td>
+                <td>{{ $p->nama }}</td>
+                <td>{{ $p->nip }}</td>
+                <td>{{ $p->password ? 'Aktif' : 'Belum Aktif' }}</td>
+                <td>
+                    <a href="{{ route('pegawai.akun.show', $p->id) }}">Lihat</a> |
+                    @if($p->password)
+                    <a href="{{ route('pegawai.akun.edit', $p->id) }}">Ubah Password</a> |
+                    <form action="{{ route('pegawai.akun.destroy', $p->id) }}" method="POST" style="display:inline;">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" onclick="return confirm('Reset password pegawai ini?')">Reset Password</button>
+                    </form>
+                    @else
+                    <a href="{{ route('pegawai.akun.create') }}">Buat Password</a>
+                    @endif
+                </td>
             </tr>
             @endforeach
         </tbody>

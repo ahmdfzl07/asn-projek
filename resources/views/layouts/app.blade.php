@@ -24,13 +24,14 @@
 <body>
 
   <!-- SIDEBAR -->
- <div class="sidebar">
+  <div class="sidebar">
     <h2>MENU</h2>
     <a href="{{ route('dashboard') }}">🏠 Dashboard</a>
+    <a href="{{ route('admin.users.index') }}">👥 Kelola User</a>
     <a href="{{ route('pegawai.index') }}">📄 Data Pegawai</a>
     <a href="{{ route('pegawai.akun.index') }}">📊 Akun Pegawai</a>
     <a href="#">⚙️ Pengaturan</a>
-</div>
+  </div>
 
   <!-- NAVBAR -->
   {{-- <div class="navbar">

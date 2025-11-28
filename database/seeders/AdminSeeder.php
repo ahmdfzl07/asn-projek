@@ -10,12 +10,14 @@ class AdminSeeder extends Seeder
 {
     public function run()
     {
-        DB::table('users')->insert([
-            'name' => 'Administrator',
-            'username' => 'admin',
-            'email' => 'admin@example.com',
-            'password' => Hash::make('admin123'),
-            'role' => 'admin',
-        ]);
+        DB::table('users')->updateOrInsert(
+            ['username' => 'admin'],
+            [
+                'name' => 'Administrator',
+                'email' => 'admin@example.com',
+                'password' => Hash::make('admin123'),
+                'role_id' => 1,
+            ]
+        );
     }
 }

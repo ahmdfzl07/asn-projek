@@ -3,49 +3,73 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Pegawai;
-use App\Models\User;
-use App\Models\Role;
+use App\Models\UserPegawai;
 use Illuminate\Support\Facades\Hash;
 
 class PegawaiAkunController extends Controller
 {
-    // Tampilkan daftar akun pegawai
     public function index()
     {
-        $users = User::with('role')->get(); // semua user dengan role
-        return view('pegawai.akun-index', compact('users'));
+        $pegawai = UserPegawai::all();
+        return view('pegawai.akun-index', compact('pegawai'));
     }
 
-    // Form buat akun baru
     public function create()
     {
-        $pegawai = Pegawai::all();
-        $roles = Role::all();
-        return view('pegawai.akun-create', compact('pegawai', 'roles'));
+        $pegawai = UserPegawai::whereNull('password')->get();
+        return view('pegawai.akun-create', compact('pegawai'));
     }
 
-    // Simpan akun baru
     public function store(Request $request)
     {
         $request->validate([
             'pegawai_id' => 'required|exists:pegawai,id',
-            'username' => 'required|unique:users,username',
-            'password' => 'required|min:6',
-            'role_id' => 'required|exists:roles,id'
+            'password' => 'required|min:6|confirmed'
         ]);
 
-        $pegawai = Pegawai::findOrFail($request->pegawai_id);
-
-        User::create([
-            'name' => $pegawai->nama,
-            'username' => $request->username,
-            'nip' => $pegawai->nip,
-            'password' => Hash::make($request->password),
-            'role_id' => $request->role_id
+        $pegawai = UserPegawai::findOrFail($request->pegawai_id);
+        $pegawai->update([
+            'password' => Hash::make($request->password)
         ]);
 
         return redirect()->route('pegawai.akun.index')
-                         ->with('success','Akun pegawai berhasil dibuat');
+                         ->with('success','Password pegawai berhasil dibuat');
+    }
+
+    public function show($id)
+    {
+        $pegawai = UserPegawai::findOrFail($id);
+        return view('pegawai.akun-show', compact('pegawai'));
+    }
+
+    public function edit($id)
+    {
+        $pegawai = UserPegawai::findOrFail($id);
+        return view('pegawai.akun-edit', compact('pegawai'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $pegawai = UserPegawai::findOrFail($id);
+
+        $request->validate([
+            'password' => 'required|min:6|confirmed'
+        ]);
+
+        $pegawai->update([
+            'password' => Hash::make($request->password)
+        ]);
+
+        return redirect()->route('pegawai.akun.index')
+                         ->with('success','Password pegawai berhasil diupdate');
+    }
+
+    public function destroy($id)
+    {
+        $pegawai = UserPegawai::findOrFail($id);
+        $pegawai->update(['password' => null]);
+
+        return redirect()->route('pegawai.akun.index')
+                         ->with('success','Password pegawai berhasil direset');
     }
 }

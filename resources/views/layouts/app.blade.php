@@ -34,13 +34,13 @@
   </div>
 
   <!-- NAVBAR -->
-  {{-- <div class="navbar">
+  <div class="navbar">
     <span>@yield('navbar-title', 'Dashboard ASN')</span>
-    <form action="{{ route('logout') }}" method="POST">
+    <form action="{{ route('admin.logout') }}" method="POST">
       @csrf
       <button class="logout-btn">Logout</button>
     </form>
-  </div> --}}
+  </div>
 
   <!-- CONTENT -->
   <div class="content">

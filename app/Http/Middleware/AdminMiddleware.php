@@ -10,7 +10,7 @@ class AdminMiddleware
     public function handle($request, Closure $next)
     {
         if (!Auth::check() || Auth::user()->role !== 'admin') {
-            return redirect('/login')->with('error', 'Akses ditolak.');
+            return redirect()->route('admin.login')->with('error', 'Akses ditolak.');
         }
 
         return $next($request);

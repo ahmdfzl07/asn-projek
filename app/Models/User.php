@@ -43,5 +43,10 @@ class User extends Authenticatable
         return $this->belongsTo(Role::class, 'role_id');
     }
 
+    public function getRoleAttribute()
+    {
+        return $this->userRole ? $this->userRole->name : null;
+    }
+
 
 }

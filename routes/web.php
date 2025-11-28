@@ -13,11 +13,12 @@ Route::get('/', function () {
 });
 
 // ================= Admin Login =================
+
 Route::get('/admin/login', [AdminLoginController::class,'showLoginForm'])->name('admin.login');
 Route::post('/admin/login', [AdminLoginController::class,'login'])->name('admin.login.process');
 Route::post('/admin/logout', [AdminLoginController::class,'logout'])->name('admin.logout');
 
-Route::middleware('auth')->group(function(){
+Route::middleware(['auth', 'admin'])->group(function(){
     Route::get('/dashboard', function(){ return view('dashboard'); })->name('dashboard');
     Route::resource('admin/users', UserController::class, ['as' => 'admin']);
 });

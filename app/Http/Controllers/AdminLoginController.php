@@ -8,6 +8,9 @@ class AdminLoginController extends Controller
 {
     public function showLoginForm()
     {
+        if (Auth::check() && Auth::user()->role === 'admin') {
+            return redirect()->route('dashboard');
+        }
         return view('auth.admin-login');
     }
 

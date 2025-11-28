@@ -6,11 +6,15 @@ use App\Http\Controllers\PegawaiLoginController;
 use App\Http\Controllers\PegawaiController;
 use App\Http\Controllers\PegawaiAkunController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\DashboardController;
 
 // Redirect default
 Route::get('/', function () {
     return view('pegawai.landing');
 });
+
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->name('dashboard');
 
 // ================= Admin Login =================
 
@@ -18,8 +22,10 @@ Route::get('/admin/login', [AdminLoginController::class,'showLoginForm'])->name(
 Route::post('/admin/login', [AdminLoginController::class,'login'])->name('admin.login.process');
 Route::post('/admin/logout', [AdminLoginController::class,'logout'])->name('admin.logout');
 
-Route::middleware(['auth', 'admin'])->group(function(){
-    Route::get('/dashboard', function(){ return view('dashboard'); })->name('dashboard');
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard');
+
     Route::resource('admin/users', UserController::class, ['as' => 'admin']);
 });
 

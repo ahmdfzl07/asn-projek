@@ -11,7 +11,17 @@
         <p style="color:green">{{ session('success') }}</p>
     @endif
 
-    <a href="{{ route('pegawai.akun.create') }}" class="btn-submit" style="margin-bottom:15px;">Tambah Akun Baru</a>
+    {{-- <a href="{{ route('pegawai.akun.create') }}" class="btn-submit" style="margin-bottom:15px;">Tambah Akun Baru</a> --}}
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2 style="margin: 0;">Kelola User</h2>
+
+        <a href="{{ route('pegawai.akun.create') }}"
+           class="btn-submit"
+           style="width: auto; padding: 8px 16px;">
+            + Tambah User Baru
+        </a>
+    </div>
 
     <table border="1" cellpadding="10" cellspacing="0" style="width:100%; border-collapse:collapse;">
         <thead>

@@ -126,6 +126,48 @@
       color: red;
       font-size: 13px;
     }
+
+    /* ================= TOAST ================= */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      min-width: 260px;
+      padding: 14px 18px;
+      border-radius: 8px;
+      color: white;
+      font-size: 14px;
+      z-index: 9999;
+      animation: slideIn 0.4s ease,
+                 fadeOut 0.4s ease 3.4s forwards;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    .toast.success {
+      background: #16a34a;
+    }
+
+    .toast.error {
+      background: #dc2626;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(120%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeOut {
+      to {
+        transform: translateX(120%);
+        opacity: 0;
+      }
+    }
   </style>
 </head>
 <body>
@@ -174,6 +216,19 @@
   <div class="content">
     @yield('content')
   </div>
+
+  {{-- ===== TOAST NOTIFICATION ===== --}}
+  @if(session('success'))
+    <div class="toast success">
+       {{ session('success') }}
+    </div>
+  @endif
+
+  @if($errors->any())
+    <div class="toast error">
+       {{ $errors->first() }}
+    </div>
+  @endif
 
 </body>
 </html>

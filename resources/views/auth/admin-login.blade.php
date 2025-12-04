@@ -63,9 +63,9 @@
 <body>
 
   <div class="login-container">
-    
+
     <div class="login-logo">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Logo_BKN_%282022%29.svg/2560px-Logo_BKN_%282022%29.svg.png" alt="Logo">
+      <img src="{{ asset('logo.png') }}" alt="Logo MyASN" class="logo">
     </div>
 
     <h3>Login Admin Berdasarkan Username</h3>

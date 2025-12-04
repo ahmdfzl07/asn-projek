@@ -164,7 +164,10 @@
 
     <p class="catatan"><strong>*Catatan:</strong> Jika data tidak sesuai, harap hubungi BKD atau Biro Kepegawaian dengan membawa dokumen otentik.</p>
 
-    <a href="{{ route('pegawai.logout') }}" class="logout">Keluar</a>
+   <form action="{{ route('pegawai.logout') }}" method="POST" style="text-align:center; margin-top:15px;">
+    @csrf
+    <button type="submit" class="logout">Keluar</button>
+</form>
   </div>
 </body>
 </html>
